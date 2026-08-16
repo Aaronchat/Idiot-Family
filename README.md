@@ -1,2 +1,1 @@
-# Idiot-Family
-Insults
+My Idiot Family — GitHub Pages project. Each name gets personalized insults plus the global insult pool.

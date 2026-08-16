@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0f17"><title>My Idiot Family</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:70px 20px;background:#0b0f17;color:#f4f7ff;font-family:system-ui,-apple-system,sans-serif}main{max-width:520px;margin:auto}h1{font-size:clamp(2.5rem,10vw,4rem);letter-spacing:-.05em;margin:0 0 40px}label{display:block;font-weight:800;margin-bottom:10px}select,button,#result{width:100%;border-radius:14px;font:inherit}select{height:58px;padding:0 16px;background:#121827;color:#fff;border:1px solid #2b354a;font-size:18px}button{height:58px;margin-top:16px;border:0;background:#f4f7ff;color:#111827;font-weight:900;font-size:18px;cursor:pointer}#result{min-height:160px;margin-top:22px;padding:22px;border:1px solid #2b354a;background:#121827;display:grid;place-items:center;text-align:center;font-size:clamp(1.25rem,5vw,1.65rem);font-weight:800;line-height:1.35}.empty{color:#aab4c8!important;font-weight:500!important}
+</style></head><body><main>
+<h1>My Idiot Family</h1>
+<label for="person">Choose your idiot name.</label>
+<select id="person"><option value="" selected disabled>Pick an idiot...</option>
+<option>AJ</option>
+<option>Amber</option>
+<option>Aubree</option>
+<option>Ben</option>
+<option>Charity</option>
+<option>Izzy</option>
+<option>Mickayla</option>
+<option>Mindy</option>
+<option>Robbie</option>
+</select>
+<button id="generate">Generate</button>
+<div id="result" class="empty" aria-live="polite">Your insult will appear here.</div>
+</main><script>
+const personalInsults={"AJ": ["Congrats you married Mindy. On purpose. Idiot.", "More like A-gay.", "Your children don’t love you.", "You and Mindy could both wear a “I’m with stupid” shirt and both be right."], "Amber": ["Your children don’t love you.", "Congrats you married Izzy. On purpose. Idiot.", "You and Izzy could both wear a “I’m with stupid” shirt and both be right.", "Your hair is so oily, the U.S. might invade it for “Freedom”."], "Aubree": ["Your parents don’t love you.", "Your parents love Ayan more.", "Your hair is so oily, the U.S. might invade it for “Freedom”."], "Ben": ["Your parents don’t love you.", "Your parents love… I don’t know there’s like 83 different kids, just pick one, more."], "Charity": ["Congrats you married Robbie. On purpose. Idiot.", "You beat cancer! But you can’t beat stupid…", "Congrats you married Charity. On purpose. Idiot.", "You and Robbie could both wear a “I’m with stupid” shirt and both be right."], "Izzy": ["Congrats you married Amber. On purpose. Idiot.", "Your children don’t love you.", "Aggies more like Fa… you know where this going.", "You’ve been balding since you were 12.", "You and Amber could both wear a “I’m with stupid” shirt and both be right."], "Mickayla": ["Your parents don’t love you.", "Your parents love Ethan more.", "Your hair is so oily, the U.S. might invade it for “Freedom”."], "Mindy": ["Congrats you married AJ. On purpose. Idiot.", "Your children don’t love you.", "You and AJ could both wear a “I’m with stupid” shirt and both be right.", "Your hair is so oily, the U.S. might invade it for “Freedom”."], "Robbie": ["How do you lose a shoe at a restaurant? Stupid.", "Your children don’t love you.", "Congrats you married Charity. On purpose. Idiot.", "Aggies more like Fa… you know where this going.", "You and Charity could both wear a “I’m with stupid” shirt and both be right."]};
+const globalInsults=["I moved to Oregon to get away from you specifically", "I hope you get diarrhea", "You look like someone who would’ve been on Tiger King", "Jesus and Mamaw will always love you… the rest of us hope you get hit by a car.", "You probably haven’t watched Game of Thrones, but you’re less likeable than Joffrey…", "You are the reason weed is legalized in most states", "You are the reason “real beauty is on the inside” became a saying. And you still failed.", "M-O-O-N spells “you’re dumb”. That’s a Stephen King joke moron. Pick up a book every now and again.", "Cookie cakes are the Walmart version of dessert. You’re the Walmart version of humans.", "There’s 8 states between me and you. Still too close.", "I had diarrhea the other day. I love it more than you.", "Sauron didn’t make you a ring because you aren’t worth controlling.", "(Insert generic insult here, you really aren’t worth my time)", "It’s been almost 6,000 days since aTm beat the Longhorns in football. If that doesn’t offend you, hit generate again. This isn’t rocket surgery.", "Mamaw loves Lady more than you.", "I hope every pair of socks you put on feel slightly damp.", "Your shoes are untied. You’re so dumb you probably looked."];
+const person=document.getElementById("person"),result=document.getElementById("result");
+let last="";
+document.getElementById("generate").onclick=()=>{
+ if(!person.value){result.textContent="Pick an idiot first.";result.classList.remove("empty");return;}
+ const pool=[...(personalInsults[person.value]||[]),...globalInsults];
+ let pick=pool[Math.floor(Math.random()*pool.length)];
+ while(pool.length>1&&pick===last)pick=pool[Math.floor(Math.random()*pool.length)];
+ last=pick;result.textContent=pick;result.classList.remove("empty");
+};
+</script></body></html>
